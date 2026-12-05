@@ -1,1 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5f0">
+  <meta name="description" content="Welcome to Irshad4You — a place for ideas, useful resources, and things worth sharing.">
+  <title>Irshad4You — Welcome</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17231f;
+      --muted: #64716b;
+      --paper: #f7f5f0;
+      --card: #fffefa;
+      --green: #245d49;
+      --green-dark: #194535;
+      --line: #e5e5db;
+      --accent: #e5a84b;
+    }
 
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; }
+    .container { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+
+    .site-header { padding: 22px 0; }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; letter-spacing: -.04em; font-size: 1.2rem; }
+    .brand-mark { display: grid; width: 36px; height: 36px; place-items: center; border-radius: 12px; background: var(--green); color: white; font-size: .95rem; letter-spacing: -.06em; }
+    .nav-links { display: flex; align-items: center; gap: 28px; }
+    .nav-links a { color: var(--muted); font-size: .92rem; font-weight: 600; text-decoration: none; }
+    .nav-links a:hover { color: var(--green); }
+    .nav-links .nav-cta { border: 1px solid var(--line); border-radius: 999px; padding: 10px 17px; color: var(--ink); }
+
+    .hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 64px; align-items: center; padding: 76px 0 94px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--green); font-size: .78rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 22px; height: 2px; background: var(--accent); }
+    h1 { max-width: 650px; margin: 20px 0 18px; font-size: clamp(3rem, 6.5vw, 5.6rem); line-height: .99; letter-spacing: -.075em; }
+    h1 span { color: var(--green); }
+    .hero-copy { max-width: 535px; color: var(--muted); font-size: 1.1rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: 9px; border: 1px solid transparent; border-radius: 999px; padding: 0 21px; font-weight: 700; text-decoration: none; transition: transform .18s ease, background .18s ease; }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { background: var(--green); color: white; }
+    .button-primary:hover { background: var(--green-dark); }
+    .button-secondary { border-color: var(--line); background: transparent; }
+
+    .hero-art { position: relative; min-height: 390px; display: grid; place-items: center; }
+    .art-orbit { position: absolute; width: min(100%, 390px); aspect-ratio: 1; border: 1px solid #dfe1d5; border-radius: 50%; }
+    .art-orbit::before, .art-orbit::after { position: absolute; content: ""; border: 1px solid #e6e5db; border-radius: 50%; }
+    .art-orbit::before { inset: 30px; }
+    .art-orbit::after { inset: 62px; }
+    .art-center { position: relative; z-index: 1; display: grid; width: 218px; height: 238px; place-items: center; border-radius: 48% 48% 42% 42%; background: var(--green); color: white; box-shadow: 0 22px 55px #245d4930; transform: rotate(-5deg); }
+    .art-center span { font-size: 5.2rem; font-weight: 800; letter-spacing: -.12em; }
+    .floating-note { position: absolute; z-index: 2; border: 1px solid var(--line); border-radius: 16px; background: var(--card); padding: 12px 16px; box-shadow: 0 12px 30px #17231f0d; font-size: .83rem; font-weight: 700; }
+    .note-one { top: 54px; right: 0; transform: rotate(4deg); }
+    .note-two { bottom: 56px; left: 0; transform: rotate(-4deg); }
+    .note-dot { display: inline-block; width: 8px; height: 8px; margin-right: 7px; border-radius: 50%; background: var(--accent); }
+
+    .welcome { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 72px 0; }
+    .section-heading { max-width: 650px; margin-bottom: 30px; }
+    .section-heading h2 { margin: 10px 0; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.08; letter-spacing: -.06em; }
+    .section-heading p { margin: 0; color: var(--muted); }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card { min-height: 205px; border: 1px solid var(--line); border-radius: 20px; background: var(--card); padding: 25px; }
+    .card-icon { display: grid; width: 42px; height: 42px; place-items: center; border-radius: 14px; background: #edf2eb; color: var(--green); font-size: 1.2rem; }
+    .card h3 { margin: 20px 0 7px; font-size: 1.12rem; letter-spacing: -.025em; }
+    .card p { margin: 0; color: var(--muted); font-size: .94rem; }
+
+    .contact { display: flex; align-items: center; justify-content: space-between; gap: 30px; margin: 72px auto; border-radius: 24px; background: #e9eee7; padding: 36px 40px; }
+    .contact h2 { margin: 0 0 6px; font-size: clamp(1.7rem, 3vw, 2.4rem); letter-spacing: -.055em; }
+    .contact p { margin: 0; color: var(--muted); }
+    .contact .button { flex: 0 0 auto; }
+    footer { border-top: 1px solid var(--line); padding: 24px 0 32px; color: var(--muted); font-size: .88rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 20px; }
+    .footer-inner p { margin: 0; }
+
+    @media (max-width: 760px) {
+      .container { width: min(100% - 36px, 560px); }
+      .nav-links { gap: 15px; }
+      .nav-links a:not(.nav-cta) { display: none; }
+      .hero { grid-template-columns: 1fr; gap: 24px; padding: 56px 0 68px; }
+      .hero-art { min-height: 330px; }
+      .art-orbit { width: 310px; }
+      .art-center { width: 174px; height: 190px; }
+      .art-center span { font-size: 4.3rem; }
+      .note-one { right: 8px; }
+      .note-two { left: 8px; }
+      .cards { grid-template-columns: 1fr; }
+      .card { min-height: auto; }
+      .contact { align-items: flex-start; flex-direction: column; margin: 48px auto; padding: 28px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Irshad4You home">
+        <span class="brand-mark" aria-hidden="true">I4</span>
+        <span>Irshad4You</span>
+      </a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#discover">Discover</a>
+        <a class="nav-cta" href="#contact">Say hello <span aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="home">
+    <section class="hero container" aria-labelledby="hero-title">
+      <div>
+        <div class="eyebrow">A little corner of the internet</div>
+        <h1 id="hero-title">Welcome to <span>Irshad4You.</span></h1>
+        <p class="hero-copy">A place for ideas, useful resources, and things worth sharing. Take a look around and find something that sparks your curiosity.</p>
+        <div class="actions">
+          <a class="button button-primary" href="#discover">Explore the site <span aria-hidden="true">↓</span></a>
+          <a class="button button-secondary" href="#about">Get to know this space</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-orbit"></div>
+        <div class="art-center"><span>i.</span></div>
+        <div class="floating-note note-one"><span class="note-dot"></span>Ideas to explore</div>
+        <div class="floating-note note-two">Made to share ✦</div>
+      </div>
+    </section>
+
+    <section class="welcome" id="discover" aria-labelledby="discover-title">
+      <div class="container">
+        <div class="section-heading" id="about">
+          <div class="eyebrow">Start here</div>
+          <h2 id="discover-title">A space to discover, learn, and connect.</h2>
+          <p>Irshad4You is a growing home for thoughtful ideas and helpful finds. Here are a few ways to make yourself at home.</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">✦</div>
+            <h3>Fresh ideas</h3>
+            <p>Explore perspectives, notes, and inspiration gathered in one place.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">⌁</div>
+            <h3>Useful resources</h3>
+            <p>Find practical things to read, try, and come back to when you need them.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">♡</div>
+            <h3>Good connections</h3>
+            <p>Have a question or an idea to share? This is a good place to start a conversation.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact container" id="contact" aria-labelledby="contact-title">
+      <div>
+        <h2 id="contact-title">Have something in mind?</h2>
+        <p>Reach out and let’s start a conversation.</p>
+      </div>
+      <a class="button button-primary" href="mailto:hello@irshad4you.com">Get in touch <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner container">
+      <p>© <span id="year">2026</span> Irshad4You. All rights reserved.</p>
+      <p>Made with care, for curious minds.</p>
+    </div>
+  </footer>
+</body>
+</html>
